@@ -1,0 +1,543 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
+ */
+package view;
+
+import control.CosmeticStore;
+import model.Product;
+import model.User;
+import java.util.ArrayList;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
+
+/**
+ *
+ * @author Gayathri Nayananjali
+ */
+public class ProductFrame extends javax.swing.JFrame {
+
+    /**
+     * Creates new form AddNewModel
+     */
+    private User loginUser;
+
+    public ProductFrame(String action) {
+        initComponents();
+
+        if (CosmeticStore.getLoginUser().getUserRole().equalsIgnoreCase("Manager")) {
+            addProductButton.setVisible(true);
+
+        } else {
+            addProductButton.setVisible(false);
+        }
+
+        this.editTitleBasedOnAction(action);
+
+        viewAllProducts();
+
+    }
+
+    private void viewAllProducts() {
+        ArrayList<Product> products = CosmeticStore.getProducts();
+        DefaultTableModel model = (DefaultTableModel) productTable.getModel();
+        model.setRowCount(0);
+
+        for (int i = 0; i < products.size(); i++) {
+            Product p = products.get(i);
+            
+            Object[] row = new Object[]{p.getProductID(), p.getProductName(), p.getCategory(), p.getBrand(), p.getPrice(), p.getStockQantity()};
+            model.addRow(row);
+
+        }
+    }
+    
+
+
+    private void searchProducts() {
+
+        String productID = addProductID.getText();
+        String productName = addProductName.getText();
+        String category = addCategory.getText();
+        String brand = addBrand.getText();
+        String price = addPrice.getText();
+        String stockQuantity = addStock.getText();
+
+        ArrayList<Product> products = CosmeticStore.getProducts();
+        DefaultTableModel model = (DefaultTableModel) productTable.getModel();
+
+        model.setRowCount(0);
+        for (int i = 0; i < products.size(); i++) {
+            Product p = products.get(i);
+            
+            if ((productID.isEmpty() || Integer.parseInt(productID) == p.getProductID())
+                    && (productName.isEmpty() || p.getProductName().toLowerCase().contains(productName.toLowerCase()))
+                    && (category.isEmpty() || p.getCategory().toLowerCase().contains(category.toLowerCase()))
+                    && (brand.isEmpty() || p.getBrand().toLowerCase().contains(brand.toLowerCase()))
+                    && (price.isEmpty() || Double.parseDouble(price) == p.getPrice())) {
+                Object[] row = new Object[]{p.getProductID(), p.getProductName(), p.getCategory(), p.getBrand(), p.getPrice(), p.getStockQantity()};
+                model.addRow(row);
+            }
+        }
+    }
+
+    private void searchStock() {
+
+        String productID = addProductID.getText();
+        String productName = addProductName.getText();
+        String category = addCategory.getText();
+        String brand = addBrand.getText();
+        String price = addPrice.getText();
+        String stockQuantity = addStock.getText();
+
+        ArrayList<Product> products = CosmeticStore.getProducts();
+        DefaultTableModel model = (DefaultTableModel) productTable.getModel();
+
+        model.setRowCount(0);
+        int stockCount = 0;
+        for (int i = 0; i < products.size(); i++) {
+            Product p = products.get(i);
+            //String[] strAr2 = new String[]{p.getProductID(),p.getProductName(),p.getCategory()};
+            if ((productID.isEmpty() || Integer.parseInt(productID) == p.getProductID())
+                    && (productName.isEmpty() || p.getProductName().toLowerCase().contains(productName.toLowerCase()))
+                    && (category.isEmpty() || p.getCategory().toLowerCase().contains(category.toLowerCase()))
+                    && (brand.isEmpty() || p.getBrand().toLowerCase().contains(brand.toLowerCase()))
+                    && (price.isEmpty() || Double.parseDouble(price) == p.getPrice())) {
+                Object[] row = new Object[]{p.getProductID(), p.getProductName(), p.getCategory(), p.getBrand(), p.getPrice(), p.getStockQantity()};
+                model.addRow(row);
+                stockCount += p.getStockQantity();
+            }
+        }
+        JOptionPane.showMessageDialog(null, "Total no of stock for the filterd result is: " + stockCount, "Login Error", JOptionPane.INFORMATION_MESSAGE);
+
+    }
+
+    private void editTitleBasedOnAction(String action) {
+
+        loginUser = CosmeticStore.getLoginUser();
+        String loginUserRole = loginUser.getUserRole();
+        labelTitle.setText(action + " " + loginUser.getUserRole() + " " + loginUser.getFullName());
+
+    }
+
+    /**
+     * This method is called from within the constructor to initialize the form.
+     * WARNING: Do NOT modify this code. The content of this method is always
+     * regenerated by the Form Editor.
+     */
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    private void initComponents() {
+
+        jPanel1 = new javax.swing.JPanel();
+        labelTitle = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
+        jLabel3 = new javax.swing.JLabel();
+        jLabel4 = new javax.swing.JLabel();
+        jLabel5 = new javax.swing.JLabel();
+        jLabel6 = new javax.swing.JLabel();
+        jLabel7 = new javax.swing.JLabel();
+        addProductID = new javax.swing.JTextField();
+        addProductName = new javax.swing.JTextField();
+        addCategory = new javax.swing.JTextField();
+        addBrand = new javax.swing.JTextField();
+        addPrice = new javax.swing.JTextField();
+        addStock = new javax.swing.JTextField();
+        addProductButton = new javax.swing.JButton();
+        viewButton = new javax.swing.JButton();
+        backButton = new javax.swing.JButton();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        productTable = new javax.swing.JTable();
+        searchStock = new javax.swing.JButton();
+        searchProduct = new javax.swing.JButton();
+
+        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+
+        jPanel1.setBackground(new java.awt.Color(255, 255, 255));
+
+        labelTitle.setFont(new java.awt.Font("Comic Sans MS", 1, 24)); // NOI18N
+        labelTitle.setForeground(new java.awt.Color(153, 0, 0));
+        labelTitle.setText("                  New Product");
+
+        jLabel2.setFont(new java.awt.Font("Comic Sans MS", 1, 18)); // NOI18N
+        jLabel2.setForeground(new java.awt.Color(153, 0, 0));
+        jLabel2.setText("ProductID");
+
+        jLabel3.setBackground(new java.awt.Color(153, 0, 0));
+        jLabel3.setFont(new java.awt.Font("Comic Sans MS", 1, 18)); // NOI18N
+        jLabel3.setForeground(new java.awt.Color(153, 0, 0));
+        jLabel3.setText("Product Name");
+
+        jLabel4.setFont(new java.awt.Font("Comic Sans MS", 1, 18)); // NOI18N
+        jLabel4.setForeground(new java.awt.Color(153, 0, 0));
+        jLabel4.setText("Category");
+
+        jLabel5.setFont(new java.awt.Font("Comic Sans MS", 1, 18)); // NOI18N
+        jLabel5.setForeground(new java.awt.Color(153, 0, 0));
+        jLabel5.setText("Brand");
+
+        jLabel6.setFont(new java.awt.Font("Comic Sans MS", 1, 18)); // NOI18N
+        jLabel6.setForeground(new java.awt.Color(153, 0, 0));
+        jLabel6.setText("Price");
+
+        jLabel7.setFont(new java.awt.Font("Comic Sans MS", 1, 18)); // NOI18N
+        jLabel7.setForeground(new java.awt.Color(153, 0, 0));
+        jLabel7.setText("Stock Quantity");
+
+        addProductID.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(153, 0, 0), 2, true));
+
+        addProductName.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(153, 0, 0), 2, true));
+
+        addCategory.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(153, 0, 0), 2, true));
+
+        addBrand.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(153, 0, 0), 2, true));
+
+        addPrice.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(153, 0, 0), 2, true));
+        addPrice.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                addPriceActionPerformed(evt);
+            }
+        });
+
+        addStock.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(153, 0, 0), 2, true));
+        addStock.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                addStockActionPerformed(evt);
+            }
+        });
+
+        addProductButton.setBackground(new java.awt.Color(153, 0, 0));
+        addProductButton.setFont(new java.awt.Font("Comic Sans MS", 3, 18)); // NOI18N
+        addProductButton.setForeground(new java.awt.Color(255, 255, 255));
+        addProductButton.setText("ADD PRODUCT");
+        addProductButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                addProductButtonActionPerformed(evt);
+            }
+        });
+
+        viewButton.setBackground(new java.awt.Color(153, 0, 0));
+        viewButton.setFont(new java.awt.Font("Comic Sans MS", 3, 18)); // NOI18N
+        viewButton.setForeground(new java.awt.Color(255, 255, 255));
+        viewButton.setText("VIEW ALL");
+        viewButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                viewButtonActionPerformed(evt);
+            }
+        });
+
+        backButton.setBackground(new java.awt.Color(153, 0, 0));
+        backButton.setFont(new java.awt.Font("Comic Sans MS", 3, 18)); // NOI18N
+        backButton.setForeground(new java.awt.Color(255, 255, 255));
+        backButton.setText("<<BACK");
+        backButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                backButtonActionPerformed(evt);
+            }
+        });
+
+        productTable.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(153, 0, 0), 2, true));
+        productTable.setFont(new java.awt.Font("Comic Sans MS", 1, 18)); // NOI18N
+        productTable.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "ProductID", "Product Name", "Category", "Brand", "Price", "Stock Quantity"
+            }
+        ));
+        jScrollPane1.setViewportView(productTable);
+        if (productTable.getColumnModel().getColumnCount() > 0) {
+            productTable.getColumnModel().getColumn(0).setHeaderValue("ProductID");
+            productTable.getColumnModel().getColumn(1).setHeaderValue("Product Name");
+            productTable.getColumnModel().getColumn(2).setHeaderValue("Category");
+            productTable.getColumnModel().getColumn(3).setHeaderValue("Brand");
+            productTable.getColumnModel().getColumn(4).setHeaderValue("Price");
+            productTable.getColumnModel().getColumn(5).setHeaderValue("Stock Quantity");
+        }
+
+        searchStock.setBackground(new java.awt.Color(153, 0, 0));
+        searchStock.setFont(new java.awt.Font("Comic Sans MS", 3, 18)); // NOI18N
+        searchStock.setForeground(new java.awt.Color(255, 255, 255));
+        searchStock.setText("SEARCH STOCK");
+        searchStock.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                searchStockActionPerformed(evt);
+            }
+        });
+
+        searchProduct.setBackground(new java.awt.Color(153, 0, 0));
+        searchProduct.setFont(new java.awt.Font("Comic Sans MS", 3, 18)); // NOI18N
+        searchProduct.setForeground(new java.awt.Color(255, 255, 255));
+        searchProduct.setText("SEARCH PRODUCT");
+        searchProduct.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                searchProductActionPerformed(evt);
+            }
+        });
+
+        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
+        jPanel1.setLayout(jPanel1Layout);
+        jPanel1Layout.setHorizontalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jScrollPane1, javax.swing.GroupLayout.Alignment.TRAILING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(0, 33, Short.MAX_VALUE)
+                        .addComponent(labelTitle, javax.swing.GroupLayout.PREFERRED_SIZE, 581, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel1Layout.createSequentialGroup()
+                        .addGap(60, 60, 60)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 139, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 96, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 85, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 85, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 85, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jLabel7))
+                                .addGap(105, 105, 105)
+                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(addProductName, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 221, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(addProductID, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 221, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(addCategory, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 221, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(addBrand, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 221, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(addPrice, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 221, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(addStock, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 221, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addGap(0, 0, Short.MAX_VALUE)
+                                .addComponent(viewButton)
+                                .addGap(56, 56, 56)
+                                .addComponent(addProductButton))))
+                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel1Layout.createSequentialGroup()
+                        .addGap(105, 105, 105)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(backButton)
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(searchProduct)
+                                .addGap(36, 36, 36)
+                                .addComponent(searchStock)))
+                        .addGap(0, 0, Short.MAX_VALUE)))
+                .addGap(85, 85, 85))
+        );
+        jPanel1Layout.setVerticalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(labelTitle)
+                .addGap(43, 43, 43)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(addProductID, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(24, 24, 24)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(addProductName, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(addCategory, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(addBrand, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(addPrice, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(addStock, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(viewButton)
+                    .addComponent(addProductButton)
+                    .addComponent(backButton))
+                .addGap(26, 26, 26)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(searchStock)
+                    .addComponent(searchProduct))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 633, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
+        );
+
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
+        getContentPane().setLayout(layout);
+        layout.setHorizontalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+        );
+        layout.setVerticalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap())
+        );
+
+        pack();
+    }// </editor-fold>//GEN-END:initComponents
+
+    private void addPriceActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addPriceActionPerformed
+        // TODO add your handling code here:
+
+    }//GEN-LAST:event_addPriceActionPerformed
+
+    private void addStockActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addStockActionPerformed
+        // TODO add your handling code here:
+
+    }//GEN-LAST:event_addStockActionPerformed
+
+    private void viewButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_viewButtonActionPerformed
+        editTitleBasedOnAction("View Products");
+        viewAllProducts();
+
+
+    }//GEN-LAST:event_viewButtonActionPerformed
+
+    private void backButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_backButtonActionPerformed
+
+        this.setVisible(false);
+        new StoreFrame().setVisible(true);
+    }//GEN-LAST:event_backButtonActionPerformed
+
+    private void addProductButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addProductButtonActionPerformed
+        // TODO add your handling code here:
+        String productID = addProductID.getText();
+        String productName = addProductName.getText();
+        String category = addCategory.getText();
+        String brand = addBrand.getText();
+        String price = addPrice.getText();
+        String stockQuantity = addStock.getText();
+
+        if (productID.isEmpty()) {
+            JOptionPane.showMessageDialog(null, "ProductID is required", "ProductID is Required", JOptionPane.ERROR_MESSAGE);
+        } else if (productName.isEmpty()) {
+            JOptionPane.showMessageDialog(null, "Product name is required", "Product name is Required", JOptionPane.ERROR_MESSAGE);
+
+        } else if (category.isEmpty()) {
+            JOptionPane.showMessageDialog(null, "Category is required", " Category is Required", JOptionPane.ERROR_MESSAGE);
+
+        } else if (brand.isEmpty()) {
+            JOptionPane.showMessageDialog(null, "Brand is required", "Brand is Required", JOptionPane.ERROR_MESSAGE);
+
+        } else if (price.isEmpty()) {
+            JOptionPane.showMessageDialog(null, "Price is required", "Price is Required", JOptionPane.ERROR_MESSAGE);
+
+        } else if (stockQuantity.isEmpty()) {
+            JOptionPane.showMessageDialog(null, "Stock Quantity is required", "Stock Quantity is Required", JOptionPane.ERROR_MESSAGE);
+
+        } else {
+            ArrayList<Product> products = CosmeticStore.getProducts();
+
+            boolean isProductIDExisted = false;
+            for (int i = 0; i < products.size(); i++) {
+                Product p = products.get(i);
+                //String[] strAr2 = new String[]{p.getProductID(),p.getProductName(),p.getCategory()};
+                if (Integer.parseInt(productID) == p.getProductID()) {
+                    isProductIDExisted = true;
+                    break;
+                }
+            }
+            if (isProductIDExisted) {
+                JOptionPane.showMessageDialog(null, " A product with this productID:'" + productID + "' is already exist ", "Price is Required", JOptionPane.ERROR_MESSAGE);
+            } else {
+                double p = Double.parseDouble(price);
+                int q = Integer.parseInt(stockQuantity);
+                System.out.println("Price:" + price + " p:" + p + "Quantity:" + stockQuantity + " q " + q);
+                boolean isProductAdded = CosmeticStore.addProducts(new Product(Integer.parseInt(productID), productName, category, brand, p, q));
+
+                if (isProductAdded) {
+
+                    addProductID.setText(null);
+                    addProductName.setText(null);
+                    addCategory.setText(null);
+                    addBrand.setText(null);
+                    addPrice.setText(null);
+                    addStock.setText(null);
+
+                    JOptionPane.showMessageDialog(null, "Product is added successfully", "Product is added successfully", JOptionPane.INFORMATION_MESSAGE);
+                } else {
+                    JOptionPane.showMessageDialog(null, "Product adding is failed", "Product adding is failed", JOptionPane.ERROR_MESSAGE);
+
+                }
+            }
+
+        }
+    }//GEN-LAST:event_addProductButtonActionPerformed
+
+    private void searchProductActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchProductActionPerformed
+        // TODO add your handling code here:
+        searchProducts();
+    }//GEN-LAST:event_searchProductActionPerformed
+
+    private void searchStockActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchStockActionPerformed
+        // TODO add your handling code here:
+        searchStock();
+    }//GEN-LAST:event_searchStockActionPerformed
+
+    /**
+     * @param args the command line arguments
+     */
+    public static void main(String args[]) {
+        /* Set the Nimbus look and feel */
+        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
+        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
+         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
+         */
+        try {
+            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
+                if ("Nimbus".equals(info.getName())) {
+                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
+                    break;
+                }
+            }
+        } catch (ClassNotFoundException ex) {
+            java.util.logging.Logger.getLogger(ProductFrame.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+        } catch (InstantiationException ex) {
+            java.util.logging.Logger.getLogger(ProductFrame.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+        } catch (IllegalAccessException ex) {
+            java.util.logging.Logger.getLogger(ProductFrame.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+        } catch (javax.swing.UnsupportedLookAndFeelException ex) {
+            java.util.logging.Logger.getLogger(ProductFrame.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+        }
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+
+        /* Create and display the form */
+        java.awt.EventQueue.invokeLater(new Runnable() {
+            public void run() {
+                new ProductFrame("test").setVisible(true);
+            }
+        });
+    }
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JTextField addBrand;
+    private javax.swing.JTextField addCategory;
+    private javax.swing.JTextField addPrice;
+    private javax.swing.JButton addProductButton;
+    private javax.swing.JTextField addProductID;
+    private javax.swing.JTextField addProductName;
+    private javax.swing.JTextField addStock;
+    private javax.swing.JButton backButton;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
+    private javax.swing.JLabel jLabel7;
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JLabel labelTitle;
+    private javax.swing.JTable productTable;
+    private javax.swing.JButton searchProduct;
+    private javax.swing.JButton searchStock;
+    private javax.swing.JButton viewButton;
+    // End of variables declaration//GEN-END:variables
+
+}
